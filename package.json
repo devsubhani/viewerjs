@@ -32,9 +32,9 @@
     "development"
   ],
   "scripts": {
-    "build": "npm run build:css && npm run build:js",
-    "build:css": "postcss src/index.css -o dist/viewer.css --no-map",
-    "build:js": "rollup -c",
+    "build": "node init && npm run build:css && npm run build:js",
+    "build:css": "node init && postcss src/index.css -o dist/viewer.css --no-map",
+    "build:js": "node init && rollup -c",
     "clear": "del-cli dist",
     "commitmsg": "commitlint -e",
     "compress": "npm run compress:css && npm run compress:js",
@@ -43,7 +43,7 @@
     "copy": "cpy dist/viewer.css docs/css",
     "lint": "eslint src test --fix",
     "release": "npm run clear && npm run lint && npm run build && npm run compress && npm run copy && npm test",
-    "start": "npm-run-all --parallel watch:*",
+    "start": "node init && npm-run-all --parallel watch:*",
     "test": "karma start test/karma.conf.js",
     "watch:css": "postcss src/index.css -o docs/css/viewer.css -m -w",
     "watch:js": "rollup -c -m -w"
